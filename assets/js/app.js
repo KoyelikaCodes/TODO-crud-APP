@@ -2,10 +2,45 @@
 console.log("TODO Application Started");
 
 let taskInput = document.getElementById("taskInput");
+
+let taskSuggestions = [
+    "Laundry",
+    "Bill Payments",
+    "Homework",
+    "Grocery Shopping"
+];
+
+let suggestionIndex = -1;
+
+setInterval(function() {
+
+    suggestionIndex++;
+
+    if (suggestionIndex >= taskSuggestions.length) {
+        suggestionIndex = -1;
+    }
+
+    if (suggestionIndex === -1) {
+
+        taskInput.placeholder = "Enter your task";
+
+        taskInput.classList.remove("suggestion-mode");
+
+    } else {
+
+        taskInput.placeholder = taskSuggestions[suggestionIndex];
+
+        taskInput.classList.add("suggestion-mode");
+
+    }
+
+}, 2000);
+
 let addBtn = document.getElementById("addBtn");
 let todosList = document.getElementById("todoList");
 
-// GET DATA FROM LOCAL STORAGE
+
+// local storage me data mile uska steps
 let todosArr = JSON.parse(
     localStorage.getItem("todosArr")
 ) || [];
@@ -18,7 +53,7 @@ function saveTodos() {
     );
 }
 
-// READ OPERATION
+// READ operation ka steps
 function renderTodos() {
 
     todosList.innerHTML = "";
@@ -31,14 +66,14 @@ function renderTodos() {
 
         span.innerText = todosArr[i].taskName;
 
-        // EDIT BUTTON
+        // edit button ko kaise react karna hai uska steps
         let editBtn = document.createElement("button");
 
         editBtn.innerText = "Edit";
 
         let todoId = todosArr[i].id;
 
-        // UPDATE OPERATION
+        // update ko kaise existing task ko delete karne new task assign karna hai uska steps
         editBtn.addEventListener("click", function() {
 
             let currentTodo = todosArr.find(
@@ -70,7 +105,7 @@ function renderTodos() {
 
         });
 
-            // ========== DELETE OPERATION ==========
+            // delete operation ka steps with proper button click ke sath
 
 let deleteBtn = document.createElement("button");
 
@@ -100,7 +135,7 @@ deleteBtn.addEventListener("click", function() {
     }
 }
 
-// CREATE OPERATION
+// create kaise hoga
 addBtn.addEventListener("click", function() {
 
     let taskValue = taskInput.value.trim();
@@ -128,5 +163,5 @@ addBtn.addEventListener("click", function() {
 
 });
 
-// DISPLAY SAVED TASKS ON PAGE LOAD
+// lastly UI pe show
 renderTodos();
