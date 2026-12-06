@@ -1,42 +1,219 @@
-*{
-    marging: 0;
+
+* {
+    margin: 0;
     padding: 0;
-    box
+    box-sizing: border-box;
 }
+/* full background and mytodo list par clr nd all*/
 body {
     font-family: Arial, sans-serif;
-    background-color: #6d72ac;
-    text-align: center;
+    background: #464d98;
+    color: #f0f0f8;
+    min-height: 100vh;
+    padding: 60px 20px;
 }
 
-input {
-    padding: 10px;
-    width: 250px;
+/*enter your task uspar clr and all*/
+
+#taskInput {
+    width: 350px;
+    max-width: 65%;
+    padding: 15px 18px;
+
+    background: #ecebff;
+    color: #111014;
+
+    border: 1px solid #383951;
+    border-radius: 10px;
+
+    font-size: 15px;
+    outline: none;
+
+    transition: all 0.3s ease;
 }
 
-button {
-    padding: 10px 15px;
+#taskInput::placeholder {
+    color: #3e3e46;
+}
+
+#taskInput:focus {
+    border-color: #17054e;
+    box-shadow: 0 0 10px rgba(39, 31, 58, 0.2);
+}
+
+/* Default placeholder */
+#taskInput::placeholder {
+    color: #040210;
+    opacity: 1;
+    font-weight: normal;
+}
+
+/* Suggestions placeholder */
+#taskInput.suggestion-mode::placeholder {
+    color: #9292a8;
+    font-weight: normal;
+}
+
+
+/* Entertask ke side Button ka color and all*/
+
+#addBtn {
+    padding: 15px 24px;
+
+    background: #230c58;
+    color: white;
+
+    border: 1px solid #ffffff;
+    border-radius: 12px;
+
+    font-size: 15px;
+    font-weight: bold;
+
     cursor: pointer;
+    transition: all 0.3s ease;
 }
+
+#addBtn:hover {
+    background: #352b5f;
+    border-color: #e6e3f0;
+    transform: translateY(-2px);
+}
+
+/* todo list ka container ko simple makeover ke liye */
 
 #todoList {
-    width: 400px;
-    margin: 20px auto;
+    list-style: none;
+
+    width: 100%;
+    max-width: 650px;
+
+    margin-top: 30px;
 }
 
-#todoList { 
-    width: 400px;
-    margin: 20px auto;
-    padding: 0;
-}
+
+/*task like li jo edit and delete hai usko makeuover dene ke liye */
+
 
 #todoList li {
-    list-style: none;
-    background-color: white;
-    padding: 15px;
-    margin-bottom: 10px;
-    border-radius: 8px;
-    text-align: left;
-    box-shadow: 0 2px 5px rgba(10, 9, 16, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    background: #282c61;
+
+    border: 1px solid #3e4186;
+    border-radius: 12px;
+
+    padding: 18px;
+    margin-bottom: 14px;
+
+    transition: all 0.3s ease;
 }
 
+#todoList li:hover {
+    background: #3a3a75;
+    border-color: #e3e3f1;
+    transform: translateY(-2px);
+}
+
+
+/*task ka color change ke liye after adding user task uska color kaisa hoga*/
+
+#todoList li span {
+    flex: 1;
+
+    color: #f3f2f6;
+    font-size: 16px;
+
+    overflow-wrap: anywhere;
+}
+
+
+/*button edited ka makeover*/
+
+#todoList li button:first-of-type {
+    background: #04300a;
+    color: #f3f8f5;
+
+    border: 1px solid #effaef;
+    border-radius: 8px;
+
+    padding: 10px 16px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#todoList li button:first-of-type:hover {
+    background: #045b30;
+}
+
+
+/*delete button ka css*/
+
+#todoList li button:last-of-type {
+    background: #40252f;
+    color: #ffaaaa;
+
+    border: 1px solid #f7f1f2;
+    border-radius: 8px;
+
+    padding: 10px 16px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#todoList li button:last-of-type:hover {
+    background: #60313e;
+}
+
+
+/*lastly allover makeover*/
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 30px 15px;
+    }
+
+    #taskInput {
+        width: 100%;
+        max-width: 100%;
+        margin-bottom: 10px;
+    }
+
+    #addBtn {
+        width: 100%;
+    }
+
+    #todoList li {
+        padding: 12px;
+        gap: 7px;
+    }
+
+    #todoList li button {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+}
+
+
+/* thoughts ka css*/
+
+.thought-card h6 {
+    font-family: 'Times New Roman', sans-serif;
+    color: #ebe70e;
+    font-size: 18px;
+    margin-bottom: 1px;
+    margin-top: 0;
+}
+
+.thought-card p {
+    color: #ffffff;
+    font-size: 16px;
+    font-style: textDecoration;
+    line-height: 1.4;
+    margin-top: 0;
+    margin-bottom: 0;
+}
